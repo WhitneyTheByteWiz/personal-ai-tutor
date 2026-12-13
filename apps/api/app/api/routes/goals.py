@@ -3,7 +3,7 @@ Goals API routes - CRUD for learning goals.
 """
 import uuid
 from datetime import datetime
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
