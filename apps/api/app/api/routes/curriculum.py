@@ -2,8 +2,8 @@
 Curriculum API routes - generate, retrieve, and manage curriculum graphs.
 """
 import uuid
-from datetime import datetime
-from typing import Annotated
+from datetime import date, datetime, timedelta
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.responses import StreamingResponse
@@ -447,7 +447,6 @@ async def get_goal_progress(
     current_streak = 0
     longest_streak = 0
     if completed_dates:
-        from datetime import date, timedelta
         streak = 1
         for i in range(1, len(completed_dates)):
             if completed_dates[i] - completed_dates[i-1] <= timedelta(days=1):
